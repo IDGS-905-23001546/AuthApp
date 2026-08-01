@@ -1,0 +1,68 @@
+<div class="profile-page">
+  <header class="profile-header">
+    <div class="profile-header-inner">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.4 14.4 9.6 9.6" />
+          <path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z" />
+          <path d="m21.5 21.5-1.4-1.4" />
+          <path d="M3.9 3.9 2.5 2.5" />
+          <path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1 2.828-2.829l2.828 2.828a2 2 0 1 1-2.829 2.829z" />
+        </svg>
+      </span>
+      <span class="logo-text">GymFlow <span class="logo-accent">Datos</span></span>
+      <button class="btn-logout" (click)="logout()">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <path d="m16 17 5-5-5-5M21 12H9" />
+        </svg>
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <main class="profile-content">
+    <div class="card">
+      <div class="card-header">
+        <div class="avatar">{{ user()?.fullName?.charAt(0) ?? '?' }}</div>
+        <div>
+          <h1 class="card-title">{{ user()?.fullName }}</h1>
+          <p class="card-subtitle">Panel del atleta</p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">Nombre completo</span>
+          <span class="info-value">{{ user()?.fullName }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Correo electrónico</span>
+          <span class="info-value">{{ user()?.email }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Roles asignados</span>
+          <span class="info-value">
+            @for (role of user()?.roles; track role) {
+              <span class="role-badge">{{ role }}</span>
+            }
+          </span>
+        </div>
+      </div>
+
+      <div class="token-box">
+        <div class="token-header">
+          <span class="info-label">Token JWT</span>
+          <button class="btn-copy" (click)="copyToken()">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="14" height="14" x="8" y="8" rx="2" />
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+            </svg>
+            {{ copied() ? 'Copiado' : 'Copiar' }}
+          </button>
+        </div>
+        <code class="token">{{ token() }}</code>
+      </div>
+    </div>
+  </main>
+</div>
